@@ -35,17 +35,24 @@ Para desenvolver sem Docker:
 Na pasta `Painel_Estudos`, onde está este arquivo `compose.yaml`, execute:
 
 ```bash
-cd Painel_Estudos
 docker compose up --build
 ```
 
-Abra [http://localhost:8080](http://localhost:8080) no navegador. O serviço `painel-estudos` entrega os arquivos pelo Nginx; o serviço `css-watch` recompila o CSS quando os arquivos de origem mudam.
+Se estiver na pasta acima (`Projeto_front`), indique o caminho do arquivo Compose:
+
+```bash
+docker compose -f Painel_Estudos/compose.yaml up --build
+```
+
+Abra [http://localhost:8081](http://localhost:8081) no navegador. O serviço `painel-estudos` entrega os arquivos pelo Nginx; o serviço `css-watch` recompila o CSS quando os arquivos de origem mudam.
 
 Para encerrar os serviços, use `Ctrl+C` e, se necessário, remova os contêineres com:
 
 ```bash
 docker compose down
 ```
+
+Se iniciou o Compose usando `-f` a partir da pasta `Projeto_front`, use `docker compose -f Painel_Estudos/compose.yaml down`.
 
 ## Executar localmente sem Docker
 

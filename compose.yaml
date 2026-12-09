@@ -2,9 +2,8 @@ services:
   painel-estudos:
     build:
       context: .
-      network: host
     ports:
-      - "8080:80"
+      - "8081:80"
     volumes:
       - ./src:/usr/share/nginx/html:ro
       - ./imagens:/usr/share/nginx/imagens:ro
@@ -18,7 +17,6 @@ services:
     build:
       context: .
       target: build
-      network: host
     command:
       - /bin/sh
       - -c
@@ -40,7 +38,6 @@ services:
     build:
       context: .
       target: build
-      network: host
     command: ["npm", "run", "dev"]
     volumes:
       - ./src:/app/src
